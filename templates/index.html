@@ -13,38 +13,32 @@
   <header class="masthead">
     <div class="wrap topbar">
       <a class="brand" href="/"><img src="{{ url_for('static', filename='wolves.png') }}" alt="" width="42" height="42"> Waukee Northwest</a>
-      <nav aria-label="Dashboard"><a href="#today">Scores</a><a href="#players">Players</a><a href="#coach">Coach</a><a href="#sources">Sources</a></nav>
+      <nav aria-label="Dashboard"><a href="#today">Scores</a><a href="#players">Players</a><a href="#upcoming">Schedule</a><a href="#coach">Coach</a></nav>
     </div>
   </header>
   <main class="wrap">
     <header class="hero">
       <div>
-        <p class="eyebrow">WAUKEE, IOWA <span> / </span> ALUMNI TRACKER</p>
-        <h1>Wolves in<br><em>College Basketball</em></h1>
+        <p class="eyebrow">{{ data.season }} SEASON</p>
+        <h1>Wolves in <em>College Basketball</em></h1>
         <p>Follow former Northwest Wolves across men’s and women’s college basketball.</p>
-        <div class="hero-numbers"><span><b>{{ data.players|length }}</b> verified players</span><span><b>{{ teams|length }}</b> college programs</span><span><b>{{ data.season }}</b> season</span></div>
       </div>
       <img class="hero-mark" src="{{ url_for('static', filename='wolves.png') }}" width="240" height="240" alt="Waukee Northwest Wolves">
     </header>
 
     <section id="today" aria-labelledby="today-heading" class="panel">
-      <div class="section-head"><div><p class="eyebrow">SCOREBOARD</p><h2 id="today-heading">Today’s Games</h2></div><span class="date" id="date-label">{{ data.date_label }}</span></div>
+      <div class="section-head"><h2 id="today-heading">Today’s Games</h2><span class="date" id="date-label">{{ data.date_label }}</span></div>
       <div class="game-grid" id="today-games"><p class="empty">Checking the college schedules…</p></div>
       <p id="feed-status" class="feed-status" role="status"></p>
     </section>
 
-    <section id="live" aria-labelledby="live-heading" class="panel">
-      <div class="section-head"><div><p class="eyebrow">GAME DAY</p><h2 id="live-heading"><span class="signal"></span>Wolves Live</h2></div><span class="date">Player box scores</span></div>
+    <section id="live" aria-labelledby="live-heading" class="panel"{% if not data.live %} hidden{% endif %}>
+      <div class="section-head"><h2 id="live-heading"><span class="signal"></span>Wolves Live</h2><span class="date">Player box scores</span></div>
       <div class="live-games" id="live-games"><p class="empty">Live player lines appear when a scoring feed provides them.</p></div>
     </section>
 
-    <section id="upcoming" aria-labelledby="upcoming-heading" class="panel">
-      <div class="section-head"><div><p class="eyebrow">ON DECK</p><h2 id="upcoming-heading">Upcoming Games</h2></div><span class="date">Central time</span></div>
-      <div class="game-grid" id="upcoming-games"><p class="empty">Checking the college schedules…</p></div>
-    </section>
-
     <section id="players" aria-labelledby="players-heading" class="players-section">
-      <div class="section-head"><div><p class="eyebrow">THE PACK</p><h2 id="players-heading">College Player Tracker</h2></div><span class="date" id="player-count">{{ data.players|length }} players</span></div>
+      <div class="section-head"><h2 id="players-heading">College Player Tracker</h2><span class="date" id="player-count">{{ data.players|length }} players</span></div>
       <div class="filters">
         <input type="search" id="search" aria-label="Search for a player or college" placeholder="Search for a player or college">
         <select id="program" aria-label="Filter by program"><option value="">All programs</option><option>Men’s</option><option>Women’s</option></select>
@@ -67,6 +61,10 @@
         </article>
         {% endfor %}
       </div>
+    </section>
+    <section id="upcoming" aria-labelledby="upcoming-heading" class="panel">
+      <div class="section-head"><h2 id="upcoming-heading">Upcoming Games</h2><span class="date">Central time</span></div>
+      <div class="game-grid" id="upcoming-games"><p class="empty">Checking the college schedules…</p></div>
     </section>
     <section id="coach" aria-labelledby="coach-heading" class="panel coach-section">
       <div class="section-head"><div><p class="eyebrow">WAUKEE NORTHWEST BOYS’ BASKETBALL</p><h2 id="coach-heading">Meet Coach Brett Watson</h2></div></div>

@@ -149,10 +149,11 @@ function render() {
   const complete = ready && !data.delayed.length;
   const empty = (message) => `<p class="empty">${message}</p>`;
   const todayIds = new Set(data.today.map((game) => game.id));
+  get("live").hidden = data.live.length === 0;
   update("today-games", data.today.map((game) => gameCard(game, {showPlayers: true})).join("")
     || empty(waiting ? "Checking the college schedules…" : complete ? "No tracked games today." : "No games confirmed yet."));
   update("upcoming-games", data.upcoming.filter((game) => !todayIds.has(game.id))
-    .map((game) => gameCard(game, {showDate: true})).join("")
+    .map((game) => gameCard(game, {showDate: true, showPlayers: true})).join("")
     || empty(waiting ? "Checking the college schedules…" : "No upcoming games confirmed."));
   update("live-games", data.live.map((game) => liveGame(game, todayIds.has(game.id))).join("")
     || empty(data.live.length ? "Waiting for live player stats." : "No tracked games are live right now."));
